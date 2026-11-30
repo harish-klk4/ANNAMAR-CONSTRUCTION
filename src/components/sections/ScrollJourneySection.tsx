@@ -33,25 +33,32 @@ export function ScrollJourneySection() {
   const [progressPercent, setProgressPercent] = useState(0);
 
   useEffect(() => {
+    let rafId = 0;
     const updateProgress = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const totalScrollable = el.offsetHeight - window.innerHeight;
-      if (totalScrollable <= 0) return;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const totalScrollable = el.offsetHeight - window.innerHeight;
+        if (totalScrollable <= 0) return;
 
-      const raw = -rect.top / totalScrollable;
-      const clamped = Math.min(1, Math.max(0, raw));
-      scrollProgressRef.current = clamped;
+        const raw = -rect.top / totalScrollable;
+        const clamped = Math.min(1, Math.max(0, raw));
+        scrollProgressRef.current = clamped;
 
-      const sceneIdx = Math.min(
-        SCROLL_SCENES.length - 1,
-        Math.floor(clamped * SCROLL_SCENES.length)
-      );
-      setActiveScene((prev) => (prev !== sceneIdx ? sceneIdx : prev));
+        const sceneIdx = Math.min(
+          SCROLL_SCENES.length - 1,
+          Math.floor(clamped * SCROLL_SCENES.length)
+        );
+        setActiveScene((prev) => (prev !== sceneIdx ? sceneIdx : prev));
 
-      const pct = Math.round(clamped * 100);
-      setProgressPercent((prev) => (Math.abs(prev - pct) >= 2 || pct === 0 || pct === 100 ? pct : prev));
+        const pct = Math.round(clamped * 100);
+        setProgressPercent((prev) =>
+          Math.abs(prev - pct) >= 2 || pct === 0 || pct === 100 ? pct : prev
+        );
+      });
     };
 
     updateProgress();
@@ -60,6 +67,7 @@ export function ScrollJourneySection() {
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -85,7 +93,7 @@ export function ScrollJourneySection() {
       id="architectural-journey"
       ref={sectionRef}
       aria-label="Interactive 3D Architectural Story"
-      className="relative h-[460vh] w-full bg-[#111210]"
+      className="relative h-[340vh] w-full bg-[#111210]"
     >
       {/* Sticky Full-Viewport 3D Architectural Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">

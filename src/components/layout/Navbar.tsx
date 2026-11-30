@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
@@ -61,23 +62,22 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* Brand Monogram & Wordmark */}
+        {/* Official Brand Logo */}
         <Link
           href="/"
           className="group flex items-center gap-3 focus:outline-none"
           aria-label="Annamar Construction Home"
         >
-          <span className="flex h-8 w-8 items-center justify-center border border-[#b89b72]/60 text-[11px] font-medium tracking-[0.22em] text-[#b89b72] transition-colors duration-300 group-hover:border-[#b89b72] group-hover:bg-[#b89b72] group-hover:text-[#111210]">
-            AC
+          <span className="inline-flex items-center bg-[#f4f1ec] px-2.5 py-1 transition-transform duration-300 group-hover:scale-[1.02]">
+            <Image
+              src="/images/annamar-logo.webp"
+              alt="Annamar Construction Logo"
+              width={118}
+              height={46}
+              priority
+              className="h-8 w-auto object-contain sm:h-9"
+            />
           </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-[12px] font-semibold tracking-[0.26em] text-[#f4f1ec] sm:text-[13px]">
-              ANNAMAR
-            </span>
-            <span className="mt-1 font-technical text-[9px] tracking-[0.32em] text-[#8c8984]">
-              CONSTRUCTION
-            </span>
-          </div>
         </Link>
 
         {/* Desktop Navigation */}

@@ -106,15 +106,12 @@ export function ArchitecturalBuildingModel({
   );
 
   const glassMat = useMemo(() => {
-    const m = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#b7c4c2"),
-      roughness: 0.07,
-      metalness: 0.05,
-      transmission: lowDetail ? 0 : 0.65,
+    const m = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#9db0b2"),
+      roughness: 0.08,
+      metalness: 0.28,
       transparent: true,
-      opacity: lowDetail ? 0.34 : 0.42,
-      ior: 1.5,
-      reflectivity: 0.85,
+      opacity: lowDetail ? 0.32 : 0.38,
       depthWrite: false,
     });
     m.name = "annamar-glass";
@@ -286,8 +283,8 @@ export function ArchitecturalBuildingModel({
 
     // Subtle specular water pulse
     if (waterRef.current) {
-      const mat = waterRef.current.material as THREE.MeshPhysicalMaterial;
-      mat.roughness = 0.05 + Math.sin(t * 1.1) * 0.012;
+      const mat = waterRef.current.material as THREE.MeshStandardMaterial;
+      mat.roughness = 0.06 + Math.sin(t * 1.1) * 0.012;
     }
 
     // Interior architectural lighting intensity
@@ -339,13 +336,10 @@ export function ArchitecturalBuildingModel({
       {/* Reflecting Pool */}
       <mesh position={[-3.4, -0.02, 4.75]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow ref={waterRef}>
         <planeGeometry args={[8.4, 3.1]} />
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color="#13191b"
-          roughness={0.05}
-          metalness={0.25}
-          reflectivity={0.95}
-          clearcoat={1}
-          clearcoatRoughness={0.06}
+          roughness={0.06}
+          metalness={0.45}
         />
       </mesh>
       {/* Pool coping rim */}

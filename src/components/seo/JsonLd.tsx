@@ -23,6 +23,11 @@ export function getOrganizationSchema() {
     url: SITE_META.baseUrl,
     slogan: SITE_META.tagline,
     image: `${SITE_META.baseUrl}${SITE_META.ogImage}`,
+    founder: {
+      "@type": "Person",
+      name: SITE_META.ceoName,
+      jobTitle: SITE_META.ceoTitle,
+    },
   };
 
   if (CONTACT_CONFIG.phone) {

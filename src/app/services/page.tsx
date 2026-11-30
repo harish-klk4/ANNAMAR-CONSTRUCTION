@@ -39,8 +39,7 @@ export default function ServicesPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-[#8c8984] sm:text-base">
             Every discipline below is structured around transparent estimation, buildable
-            engineering, and refined material finishes. Service lines represent proposed
-            capabilities pending final verification by Annamar Construction leadership.
+            engineering, and refined material finishes from concept to final handover.
           </p>
         </div>
       </section>

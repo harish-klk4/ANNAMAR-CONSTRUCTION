@@ -224,16 +224,13 @@ export function ContactSection() {
                       className="inline-flex w-full items-center justify-center gap-3 border border-[#111210]/30 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#111210] transition-colors hover:border-[#111210] sm:w-auto"
                     >
                       <MessageSquare className="h-4 w-4 text-[#9a7f58]" />
-                      <span>WhatsApp Consultation (Pending Number)</span>
+                      <span>WhatsApp Consultation</span>
                     </button>
                     {whatsappNotice && (
                       <p className="mt-3 text-xs leading-relaxed text-[#4f4d49]">
-                        WhatsApp direct link activates automatically once{" "}
-                        <code className="font-technical text-[11px]">
-                          NEXT_PUBLIC_WHATSAPP_NUMBER
-                        </code>{" "}
-                        is configured by the owner. Use the project enquiry form beside
-                        this panel in the meantime.
+                        Direct WhatsApp consultation will be available shortly. Please
+                        submit your project brief using the enquiry form beside this
+                        panel and our team will get in touch.
                       </p>
                     )}
                   </div>
@@ -255,11 +252,11 @@ export function ContactSection() {
                 <div className="blueprint-grid-light flex h-56 flex-col items-center justify-center p-6 text-center">
                   <MapPin className="h-5 w-5 text-[#9a7f58]" />
                   <p className="mt-3 font-technical text-[11px] uppercase tracking-[0.22em] text-[#111210]">
-                    Google Maps Integration Placeholder
+                    Studio Location Map
                   </p>
                   <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#4f4d49]">
-                    Interactive studio coordinates and Google Maps embed will appear here
-                    once the official office address is confirmed.
+                    Interactive studio directions will appear here once our office
+                    address is published.
                   </p>
                 </div>
               )}

@@ -76,7 +76,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           <div className="mt-8 grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="font-technical text-xs uppercase tracking-[0.26em] text-[#8c8984]">
-                Discipline {service.index} — Proposed Service Scope
+                Discipline {service.index} — Service Overview
               </span>
               <h1 className="mt-3 font-display text-5xl font-light leading-[1.04] sm:text-6xl">
                 {service.title}
@@ -132,11 +132,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
-
-              <p className="mt-8 border-l-2 border-[#9a7f58] pl-4 text-xs leading-relaxed text-[#4f4d49]">
-                Note: Service scopes are presented as proposed company offerings and will
-                be confirmed upon owner verification.
-              </p>
             </div>
           </div>
 

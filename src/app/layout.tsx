@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
+  Playfair_Display,
+  Manrope,
+  Space_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { SITE_META } from "@/data/site";
@@ -11,24 +11,24 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd, getOrganizationSchema } from "@/components/seo/JsonLd";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -87,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${playfair.variable} ${manrope.variable} ${spaceMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[#111210] text-[#f4f1ec] antialiased">
         <JsonLd data={getOrganizationSchema()} />

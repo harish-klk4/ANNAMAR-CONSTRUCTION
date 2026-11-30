@@ -47,22 +47,22 @@ export const SITE_META = {
   brandName: "ANNAMAR CONSTRUCTION",
   shortName: "Annamar",
   tagline: "Building Trust. Creating Landmarks.",
+  ceoName: "Surya",
+  ceoTitle: "Chief Executive Officer",
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://annamarconstruction.example",
   defaultTitle: "Annamar Construction | Architectural & Building Construction Services",
   defaultDescription:
-    "Annamar Construction transforms architectural visions into enduring residential and commercial spaces through quality construction, structural engineering, and reliable execution.",
+    "Annamar Construction transforms architectural visions into thoughtfully designed residential and commercial spaces through quality construction, engineering precision, and reliable execution.",
   ogImage: "/images/og-annamar.webp",
-  verificationNotice:
-    "Content & scope structure prepared for Annamar Construction. Service confirmations, office coordinates, and completed portfolio records will be updated upon owner verification.",
 };
 
 export const CONTACT_CONFIG = {
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
-  phonePlaceholder: "Phone Number — Pending Owner Configuration",
+  phonePlaceholder: "Direct phone line — updating soon",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-  emailPlaceholder: "Email Address — Pending Owner Configuration",
+  emailPlaceholder: "Official studio email — updating soon",
   address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "",
-  addressPlaceholder: "Office Address — Pending Location Confirmation",
+  addressPlaceholder: "Office address — updating soon",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
   facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",

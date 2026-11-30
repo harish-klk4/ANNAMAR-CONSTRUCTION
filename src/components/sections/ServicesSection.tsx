@@ -46,14 +46,11 @@ export function ServicesSection() {
             </h2>
           </div>
 
-          <div className="max-w-md space-y-3">
+          <div className="max-w-md">
             <p className="text-sm leading-relaxed text-[#8c8984]">
               Integrated residential, commercial, structural, and interior execution
               disciplines structured for clear coordination from early concept to final
               handover.
-            </p>
-            <p className="font-technical text-[10px] uppercase tracking-[0.16em] text-[#b89b72]/85">
-              Proposed Service Scope — Subject to Final Owner Verification
             </p>
           </div>
         </div>

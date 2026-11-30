@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       ok: true,
       delivered: false,
       message:
-        "Your enquiry passed validation. To route submissions directly to the owner's inbox or CRM, configure ENQUIRY_WEBHOOK_URL on the server.",
+        "Thank you — your project brief has been validated. Direct studio inbox routing is currently being finalized.",
     });
   } catch {
     return NextResponse.json(

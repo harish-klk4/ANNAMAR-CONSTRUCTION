@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { SITE_META } from "@/data/site";
 
 const AboutMaquetteCanvas = dynamic(
   () =>
@@ -93,7 +94,16 @@ export function AboutSection() {
                 </p>
               </motion.div>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col gap-5 border-t border-[#111210]/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-display text-xl font-medium text-[#111210]">
+                    {SITE_META.ceoName}
+                  </p>
+                  <p className="font-technical text-[10px] uppercase tracking-[0.22em] text-[#9a7f58]">
+                    {SITE_META.ceoTitle} — Annamar Construction
+                  </p>
+                </div>
+
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 border-b border-[#111210] pb-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#111210] transition-colors hover:border-[#9a7f58] hover:text-[#9a7f58]"

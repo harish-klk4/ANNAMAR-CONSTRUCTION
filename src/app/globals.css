@@ -22,9 +22,9 @@
   --color-concrete-dark: var(--concrete-dark);
   --color-bronze: var(--bronze);
   --color-bronze-muted: var(--bronze-muted);
-  --font-serif: var(--font-cormorant);
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-mono);
 }
 
 html {
@@ -36,7 +36,7 @@ html {
 body {
   background-color: var(--charcoal);
   color: var(--offwhite);
-  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -48,11 +48,11 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
 .font-technical {
-  font-family: var(--font-jetbrains), monospace;
+  font-family: var(--font-space-mono), monospace;
 }
 
 .architectural-hairline {

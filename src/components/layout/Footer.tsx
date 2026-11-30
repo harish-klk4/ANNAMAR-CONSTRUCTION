@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone, MessageSquare } from "lucide-react";
 import { CONTACT_CONFIG, SITE_META } from "@/data/site";
 
@@ -18,7 +19,7 @@ export function Footer() {
 
   const handlePendingChannel = (channelName: string) => {
     setChannelNotice(
-      `${channelName} link will be activated once the official business channel is configured by the owner. Please use the project enquiry form on our Contact page in the meantime.`
+      `Our ${channelName} channel is currently being updated. Please use the project enquiry form on our Contact page to reach us directly.`
     );
   };
 
@@ -28,15 +29,21 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center border border-[#b89b72]/70 text-xs font-semibold tracking-[0.2em] text-[#b89b72]">
-                AC
-              </span>
+            <div className="flex items-center gap-4">
+              <div className="inline-flex items-center bg-[#f4f1ec] px-3 py-1.5">
+                <Image
+                  src="/images/annamar-logo.webp"
+                  alt="Annamar Construction Logo"
+                  width={132}
+                  height={52}
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
               <div>
-                <p className="text-sm font-semibold tracking-[0.26em] text-[#f4f1ec]">
+                <p className="text-sm font-semibold tracking-[0.22em] text-[#f4f1ec]">
                   {SITE_META.brandName}
                 </p>
-                <p className="mt-1 font-technical text-[10px] uppercase tracking-[0.25em] text-[#b89b72]">
+                <p className="mt-1 font-technical text-[10px] uppercase tracking-[0.22em] text-[#b89b72]">
                   {SITE_META.tagline}
                 </p>
               </div>
@@ -47,9 +54,14 @@ export function Footer() {
               construction execution for residential and commercial architecture.
             </p>
 
-            <p className="mt-6 border-l border-[#b89b72]/45 pl-4 text-xs leading-relaxed text-[#8c8984]">
-              {SITE_META.verificationNotice}
-            </p>
+            <div className="mt-6 border-l border-[#b89b72]/45 pl-4">
+              <p className="text-xs font-medium tracking-wide text-[#f4f1ec]">
+                {SITE_META.ceoName}
+              </p>
+              <p className="mt-0.5 font-technical text-[10px] uppercase tracking-[0.18em] text-[#8c8984]">
+                {SITE_META.ceoTitle}
+              </p>
+            </div>
           </div>
 
           {/* Navigation Column */}
@@ -140,7 +152,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 border border-[#8c8984]/35 px-3.5 py-2 text-xs tracking-[0.14em] text-[#8c8984] transition-colors hover:border-[#b89b72] hover:text-[#f4f1ec]"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
-                  <span>WhatsApp (Setup Pending)</span>
+                  <span>WhatsApp</span>
                 </button>
               )}
 
