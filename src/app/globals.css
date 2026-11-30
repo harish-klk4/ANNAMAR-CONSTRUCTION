@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --charcoal: #111210;
+  --charcoal-elevated: #191a17;
+  --charcoal-border: #2b2a27;
+  --offwhite: #f4f1ec;
+  --offwhite-soft: #eae5dc;
+  --concrete: #8c8984;
+  --concrete-dark: #4f4d49;
+  --bronze: #b89b72;
+  --bronze-muted: #9a7f58;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-elevated: var(--charcoal-elevated);
+  --color-charcoal-border: var(--charcoal-border);
+  --color-offwhite: var(--offwhite);
+  --color-offwhite-soft: var(--offwhite-soft);
+  --color-concrete: var(--concrete);
+  --color-concrete-dark: var(--concrete-dark);
+  --color-bronze: var(--bronze);
+  --color-bronze-muted: var(--bronze-muted);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--charcoal);
+  color: var(--offwhite);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--charcoal);
+  color: var(--offwhite);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(184, 155, 114, 0.28);
+  color: var(--offwhite);
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-technical {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+.architectural-hairline {
+  border-color: rgba(140, 137, 132, 0.24);
+}
+
+.architectural-hairline-light {
+  border-color: rgba(17, 18, 16, 0.14);
+}
+
+/* Subtle architectural grid texture for blueprint/editorial accents */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(184, 155, 114, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 155, 114, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 18, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 16, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
